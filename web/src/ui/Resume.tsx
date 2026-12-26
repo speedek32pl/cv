@@ -33,7 +33,7 @@ const RESUME: Record<Lang, { title: string; entries: ResumeEntry[] }> = {
         period: '2019 – Now',
         place: 'Schule Schloss Stein',
         role: 'Gymnasium · Stein an der Traun, Bavaria',
-        points: ['Physics, mathematics and sports'],
+        points: ['Abitur subjects: advanced maths course, sport (Leistungsfach), chemistry, geography and English'],
       },
       {
         period: 'Skills',
@@ -80,7 +80,11 @@ const RESUME: Record<Lang, { title: string; entries: ResumeEntry[] }> = {
       {
         period: 'Off the clock',
         place: 'What I’m into',
-        points: ['Sport, IT, science, geography and astronomy'],
+        points: [
+          'Programming, my own home server, PC hardware and 3D printing',
+          'Bouldering, gym and hiking in the mountains',
+          'Science, geography and astronomy',
+        ],
         groups: [{ heading: 'Find me online', links: SOCIAL_LINKS }],
       },
     ],
@@ -92,7 +96,7 @@ const RESUME: Record<Lang, { title: string; entries: ResumeEntry[] }> = {
         period: '2019 – heute',
         place: 'Schule Schloss Stein',
         role: 'Gymnasium · Stein an der Traun, Bayern',
-        points: ['Physik, Mathematik und Sport'],
+        points: ['Abiturfächer: Mathe mit Vertiefungskurs, Sport (Leistungsfach), Chemie, Geografie und Englisch'],
       },
       {
         period: 'Fähigkeiten',
@@ -139,7 +143,11 @@ const RESUME: Record<Lang, { title: string; entries: ResumeEntry[] }> = {
       {
         period: 'Freizeit',
         place: 'Was mich interessiert',
-        points: ['Sport, IT, Wissenschaft, Geografie und Astronomie'],
+        points: [
+          'Programmieren, eigener Server, PC-Hardware und 3D-Druck',
+          'Bouldern, Fitness und Wandern in den Bergen',
+          'Wissenschaft, Geografie und Astronomie',
+        ],
         groups: [{ heading: 'Hier findest du mich online', links: SOCIAL_LINKS }],
       },
     ],
@@ -151,7 +159,7 @@ const RESUME: Record<Lang, { title: string; entries: ResumeEntry[] }> = {
         period: '2019 – dziś',
         place: 'Schule Schloss Stein',
         role: 'Gymnasium (szkoła średnia) · Stein an der Traun, Bawaria',
-        points: ['Fizyka, matematyka i sport'],
+        points: ['Przedmioty maturalne: matematyka z kursem rozszerzonym, sport (Leistungsfach), chemia, geografia i angielski'],
       },
       {
         period: 'Umiejętności',
@@ -198,7 +206,11 @@ const RESUME: Record<Lang, { title: string; entries: ResumeEntry[] }> = {
       {
         period: 'Po godzinach',
         place: 'Co mnie interesuje',
-        points: ['Sport, IT, nauka, geografia i astronomia'],
+        points: [
+          'Programowanie, własny serwer, sprzęt komputerowy i druk 3D',
+          'Bouldering, siłownia i wędrówki po górach',
+          'Nauka, geografia i astronomia',
+        ],
         groups: [{ heading: 'Znajdź mnie w sieci', links: SOCIAL_LINKS }],
       },
     ],
