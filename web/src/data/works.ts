@@ -75,6 +75,13 @@ export const WORKS: Record<'en', WorksLang> = {
           { name: 'Holographic sticker pack', meta: 'Design', slug: 'stickers' },
         ],
       },
+      {
+        id: 'alps',
+        no: '02',
+        title: 'Crossing the Alps',
+        tagline: 'Proud of this one',
+        items: [{ name: 'Alpenüberquerung', meta: 'School project · Year 11', slug: 'alps' }],
+      },
     ],
   },
 }
@@ -82,6 +89,7 @@ export const WORKS: Record<'en', WorksLang> = {
 // Cover picture for each section, keyed by section id.
 export const SECTION_COVERS: Record<string, string> = {
   portfolio: `${import.meta.env.BASE_URL}images/clay-model.jpg`,
+  alps: `${import.meta.env.BASE_URL}images/works/alps.jpg`,
 }
 
 // 统计一个板块的作品数（items 或 groups 求和），用于索引行 hover 显示
