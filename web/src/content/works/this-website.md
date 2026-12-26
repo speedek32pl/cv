@@ -2,7 +2,7 @@
 title: This website
 role: Portfolio project
 tags: [React, Three.js, GitHub Pages]
-link: https://github.com/speedek32pl/sen-3d-resume
+link: https://github.com/speedek32pl/cv
 ---
 
 A résumé you scroll through in 3D. The camera moves around a cartoon version of me and stops at a different sticker for each part of my story.
