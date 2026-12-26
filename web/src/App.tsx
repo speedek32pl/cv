@@ -1,4 +1,4 @@
-import { Suspense, useRef } from 'react'
+import { Suspense, useEffect, useRef, useState } from 'react'
 import { Canvas } from '@react-three/fiber'
 import { motion, useScroll, useTransform, type MotionValue } from 'framer-motion'
 import * as THREE from 'three'
@@ -7,6 +7,8 @@ import NoiseOverlay from './ui/NoiseOverlay'
 import Resume from './ui/Resume'
 import Works from './ui/Works'
 import LoadingScreen from './ui/LoadingScreen'
+import LangSwitch from './ui/LangSwitch'
+import { initialLang, rememberLang, type Lang } from './data/lang'
 import { useStore } from './store'
 
 function Backdrop() {
@@ -20,24 +22,69 @@ function Backdrop() {
   )
 }
 
-type Lang = 'en'
+interface Copy {
+  title: string
+  paragraphs: string[]
+  scroll: string
+  role: string
+  topics: string
+  based: string
+  credit: string
+  description: string
+}
 
-const COPY = {
+const COPY: Record<Lang, Copy> = {
   en: {
     title: 'About Adam',
     paragraphs: [
       "I'm Adam, a student at Schule Schloss Stein in Bavaria. I like working with my hands and with computers: hardware, software, soldering, video and design. I started school in Poland, live in Germany, and speak Polish, German and English.",
     ],
+    scroll: 'SCROLL',
+    role: 'Student & Maker',
+    topics: 'Tech · Design · Science',
+    based: 'Based in Bavaria',
+    credit: 'Original 3D portfolio code by Sen Zheng',
+    description: 'Adam Jasnowski, student at Schule Schloss Stein in Bavaria. A résumé in 3D.',
+  },
+  de: {
+    title: 'Über Adam',
+    paragraphs: [
+      'Ich bin Adam und gehe auf die Schule Schloss Stein in Bayern. Ich arbeite gern mit den Händen und am Computer: Hardware, Software, Löten, Video und Design. Meine Schulzeit hat in Polen begonnen. Heute lebe ich in Deutschland und spreche Polnisch, Deutsch und Englisch.',
+    ],
+    scroll: 'SCROLLEN',
+    role: 'Schule & Technik',
+    topics: 'Technik · Design · Wissenschaft',
+    based: 'Zu Hause in Bayern',
+    credit: 'Ursprünglicher 3D-Portfolio-Code von Sen Zheng',
+    description: 'Adam Jasnowski, Schule Schloss Stein in Bayern. Ein Lebenslauf in 3D.',
+  },
+  pl: {
+    title: 'O mnie',
+    paragraphs: [
+      'Mam na imię Adam i uczę się w Schule Schloss Stein w Bawarii. Lubię pracę rękami i przy komputerze: sprzęt, oprogramowanie, lutowanie, wideo i projektowanie. Moja szkolna droga zaczęła się w Polsce. Dziś mieszkam w Niemczech i mówię po polsku, niemiecku i angielsku.',
+    ],
+    scroll: 'PRZEWIŃ',
+    role: 'Szkoła i technika',
+    topics: 'Technika · Design · Nauka',
+    based: 'Mieszkam w Bawarii',
+    credit: 'Oryginalny kod portfolio 3D: Sen Zheng',
+    description: 'Adam Jasnowski, Schule Schloss Stein w Bawarii. CV w 3D.',
   },
 }
 
 function Hero({ lang, cueOpacity }: { lang: Lang; cueOpacity: MotionValue<number> }) {
-  const { title, paragraphs } = COPY[lang]
-  const aboutRef = useRef(null)
-  // 触发起点提前：about 顶部位于视口 60% 处即开始（offset[0] 进度 0），到达顶部为进度 1
-  const { scrollYProgress } = useScroll({
-    target: aboutRef,
-    offset: ['start 0.6', 'start start'],
+  const { title, paragraphs, scroll } = COPY[lang]
+  const aboutRef = useRef<HTMLDivElement>(null)
+  // 0 at rest, 1 when the text reaches the top. The effect starts at 60% of the screen height,
+  // or at the text's own resting place if that is higher (long text on a phone), so the
+  // text is always sharp before scrolling.
+  const { scrollY } = useScroll()
+  const scrollYProgress = useTransform(scrollY, (y) => {
+    const el = aboutRef.current
+    if (!el) return 0
+    const top = el.getBoundingClientRect().top
+    const start = Math.max(1, Math.min(window.innerHeight * 0.6, top + y))
+    return Math.min(1, Math.max(0, (start - top) / start))
   })
   // 透明度在 about 顶部升到约 30vh 时归 0：起点 60%→进度 p 时顶部在 0.6×(1−p)，
   // 令 =0.3 解得 p=0.5，故 opacity 区间 [0, 0.5]
@@ -68,7 +115,7 @@ function Hero({ lang, cueOpacity }: { lang: Lang; cueOpacity: MotionValue<number
         </div>
       </motion.div>
       <motion.div className="scroll-cue" style={{ opacity: cueOpacity }} aria-hidden="true">
-        <span className="scroll-cue-label">SCROLL</span>
+        <span className="scroll-cue-label">{scroll}</span>
         <span className="scroll-cue-track">
           <span className="scroll-cue-dot" />
         </span>
@@ -78,7 +125,16 @@ function Hero({ lang, cueOpacity }: { lang: Lang; cueOpacity: MotionValue<number
 }
 
 export default function App() {
-  const lang: Lang = 'en'
+  const [lang, setLang] = useState<Lang>(initialLang)
+  const t = COPY[lang]
+  useEffect(() => {
+    document.documentElement.lang = lang
+    document.querySelector('meta[name="description"]')?.setAttribute('content', COPY[lang].description)
+  }, [lang])
+  const changeLang = (l: Lang) => {
+    rememberLang(l)
+    setLang(l)
+  }
   const { scrollY } = useScroll()
   // 作品区蒙层：以作品区顶部从视口底进入到视口中部的进度，驱动 3D 渐暗 + 模糊
   const worksRef = useRef(null)
@@ -103,6 +159,8 @@ export default function App() {
   const railOpacity = useTransform(scrollY, [vh * 0.5, vh * 1.1], [0, 1])
   // 首屏装饰画框/角标：滚动后淡出
   const heroChromeOpacity = useTransform(scrollY, [0, 280], [1, 0])
+  // Once faded out, the language switch must not catch clicks or keyboard focus
+  const cornerVisibility = useTransform(scrollY, (y) => (y < 280 ? 'visible' : 'hidden'))
 
   return (
     <>
@@ -155,11 +213,18 @@ export default function App() {
         <span className="hero-mark br">+</span>
         <div className="hero-meta hm-tl">
           <span className="hm-name">Adam Jasnowski</span>
-          <span>Student &amp; Maker</span>
+          <span>{t.role}</span>
         </div>
         <div className="hero-meta hm-tr">Portfolio — 2026</div>
-        <div className="hero-meta hm-bl">Tech · Design · Science</div>
-        <div className="hero-meta hm-right">Based in Bavaria</div>
+        <div className="hero-meta hm-bl">{t.topics}</div>
+        <div className="hero-meta hm-right">{t.based}</div>
+      </motion.div>
+
+      <motion.div
+        className="lang-corner"
+        style={{ opacity: heroChromeOpacity, visibility: cornerVisibility }}
+      >
+        <LangSwitch lang={lang} onChange={changeLang} />
       </motion.div>
 
       {/* 全屏胶片噪点蒙层（multiply 混合） */}
@@ -171,8 +236,9 @@ export default function App() {
         <Resume lang={lang} />
         <Works lang={lang} innerRef={worksRef} />
         <footer className="site-credit">
+          <LangSwitch lang={lang} onChange={changeLang} />
           <a href="https://about.senbuzy.com" target="_blank" rel="noopener noreferrer">
-            Original 3D portfolio code by Sen Zheng
+            {t.credit}
           </a>
         </footer>
       </main>

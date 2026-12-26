@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import { SOCIAL_ICONS } from './SocialIcons'
 import { FOCUS_POINTS } from '../data/focusPoints'
+import type { Lang } from '../data/lang'
 
 const SOCIAL_LINKS = [
   { id: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/adam-jasnowski-994140334/' },
@@ -24,7 +25,7 @@ interface ResumeEntry {
   points?: string[]
   groups?: ResumeGroup[]
 }
-const RESUME: Record<'en', { title: string; entries: ResumeEntry[] }> = {
+const RESUME: Record<Lang, { title: string; entries: ResumeEntry[] }> = {
   en: {
     title: 'Résumé',
     entries: [
@@ -81,6 +82,124 @@ const RESUME: Record<'en', { title: string; entries: ResumeEntry[] }> = {
         place: 'What I’m into',
         points: ['Sport, IT, science, geography and astronomy'],
         groups: [{ heading: 'Find me online', links: SOCIAL_LINKS }],
+      },
+    ],
+  },
+  de: {
+    title: 'Lebenslauf',
+    entries: [
+      {
+        period: '2019 – heute',
+        place: 'Schule Schloss Stein',
+        role: 'Gymnasium · Stein an der Traun, Bayern',
+        points: ['Physik, Mathematik und Sport'],
+      },
+      {
+        period: 'Fähigkeiten',
+        place: 'Was ich mache',
+        points: [
+          'Elektronik: Löten, Hardware und Software',
+          'Medien: Videodesign, Audio und Photoshop',
+          'Handwerkliches Arbeiten',
+        ],
+      },
+      {
+        period: '2024 – heute',
+        place: 'Arbeit & Praktika',
+        groups: [
+          {
+            heading: 'Stuntwerk Trostberg',
+            sub: 'Bouldertraining für Kindergruppen · Teilzeit',
+            items: [
+              'Seit Dezember 2026',
+              'Ich helfe Kindern, ihre Technik zu verbessern, Selbstvertrauen aufzubauen und Spaß an der Wand zu haben',
+            ],
+          },
+          {
+            heading: 'Brückner Maschinenbau',
+            sub: 'IT-Service · Siegsdorf',
+            items: ['Eine Woche, August 2024'],
+          },
+          {
+            heading: 'Schlossbrauerei Stein',
+            sub: 'Aushilfe',
+            items: ['Eine Woche, Juli 2024'],
+          },
+        ],
+      },
+      {
+        period: '2014 – heute',
+        place: 'Drei Sprachen, zwei Länder',
+        points: [
+          'Schulstart in Stronie Śląskie, Polen',
+          'Umzug nach Deutschland, zuerst in eine Sprachklasse in Laichingen',
+          'Heute spreche ich Polnisch, Deutsch und Englisch',
+        ],
+      },
+      {
+        period: 'Freizeit',
+        place: 'Was mich interessiert',
+        points: ['Sport, IT, Wissenschaft, Geografie und Astronomie'],
+        groups: [{ heading: 'Hier findest du mich online', links: SOCIAL_LINKS }],
+      },
+    ],
+  },
+  pl: {
+    title: 'Życiorys',
+    entries: [
+      {
+        period: '2019 – dziś',
+        place: 'Schule Schloss Stein',
+        role: 'Gymnasium (szkoła średnia) · Stein an der Traun, Bawaria',
+        points: ['Fizyka, matematyka i sport'],
+      },
+      {
+        period: 'Umiejętności',
+        place: 'Co robię',
+        points: [
+          'Elektronika: lutowanie, sprzęt i oprogramowanie',
+          'Media: projektowanie wideo, dźwięk i Photoshop',
+          'Prace ręczne i majsterkowanie',
+        ],
+      },
+      {
+        period: '2024 – dziś',
+        place: 'Praca i praktyki',
+        groups: [
+          {
+            heading: 'Stuntwerk Trostberg',
+            sub: 'Treningi boulderingu dla grup dziecięcych · część etatu',
+            items: [
+              'Od grudnia 2026',
+              'Pomagam dzieciom uczyć się techniki, nabierać pewności siebie i dobrze się bawić na ściance',
+            ],
+          },
+          {
+            heading: 'Brückner Maschinenbau',
+            sub: 'Serwis IT · Siegsdorf',
+            items: ['Tydzień, sierpień 2024'],
+          },
+          {
+            heading: 'Schlossbrauerei Stein',
+            sub: 'Pomoc w browarze',
+            items: ['Tydzień, lipiec 2024'],
+          },
+        ],
+      },
+      {
+        period: '2014 – dziś',
+        place: 'Trzy języki, dwa kraje',
+        points: [
+          'Początek szkoły w Stroniu Śląskim',
+          'Przeprowadzka do Niemiec, na początek klasa językowa w Laichingen',
+          'Dziś mówię po polsku, niemiecku i angielsku',
+        ],
+      },
+      {
+        period: 'Po godzinach',
+        place: 'Co mnie interesuje',
+        points: ['Sport, IT, nauka, geografia i astronomia'],
+        groups: [{ heading: 'Znajdź mnie w sieci', links: SOCIAL_LINKS }],
       },
     ],
   },
@@ -197,7 +316,7 @@ function Entry({ entry, index }: { entry: ResumeEntry; index: number }) {
   )
 }
 
-export default function Resume({ lang }: { lang: 'en' }) {
+export default function Resume({ lang }: { lang: Lang }) {
   const data = RESUME[lang]
   return (
     <section className="resume" lang={lang}>

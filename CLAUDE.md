@@ -42,6 +42,10 @@ This project is TypeScript (`strict` on). `App` / `ui` / `data` / `store` are fu
 
 Every tunable in the scene (lights, camera, depth-of-field, Bloom, character position, background gradient, etc.) is a **plain constant** at the top of the relevant component in `Scene.tsx` (e.g. `const cam = { damping: 0.1, ... }`, `const top = '#6f906f'`). To change the default look, edit those constant values directly — there is no tweak panel or extra config file.
 
+## Languages
+
+The site is in English, German and Polish. `src/data/lang.ts` holds the list and picks the start language (`?lang=de` in the address, last choice, browser language, English). Every text exists once per language: `COPY` in `App.tsx`, `RESUME` in `Resume.tsx`, `WORKS` in `works.ts`, and `src/content/works/<slug>.md` (English) plus `de/<slug>.md` and `pl/<slug>.md`. Change all three when you change a text.
+
 ## Works content system (look here to change content)
 
 - **List**: `src/data/works.ts` — section / work titles, meta, tags, external links, and cover mapping (`SECTION_COVERS`). Pure data; `Works.tsx` only renders it.

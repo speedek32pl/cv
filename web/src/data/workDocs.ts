@@ -12,6 +12,10 @@
 // 资源（图/视频）放到 public/works/ 下，用 /works/... 绝对路径引用。
 // 列表（works.ts 的 item）通过 `slug` 关联到此处的 md；没有 slug 的 item 仍走占位详情。
 
+// Languages: English is <slug>.md, translations are de/<slug>.md and pl/<slug>.md.
+// A missing translation falls back to English.
+import type { Lang } from './lang'
+
 export interface WorkDoc {
   slug: string
   title?: string
@@ -24,7 +28,7 @@ export interface WorkDoc {
 }
 
 // 构建期把全部 md 作为原始字符串内联进来
-const files = import.meta.glob('../content/works/*.md', {
+const files = import.meta.glob('../content/works/**/*.md', {
   query: '?raw',
   import: 'default',
   eager: true,
@@ -59,11 +63,12 @@ function parseFrontmatter(raw: string): {
 
 const docs: Record<string, WorkDoc> = {}
 for (const path in files) {
-  const slug = path.split('/').pop()!.replace(/\.md$/, '')
+  const key = path.split('/content/works/')[1].replace(/\.md$/, '') // 'alps' or 'de/alps'
+  const slug = key.split('/').pop()!
   const { data, body } = parseFrontmatter(files[path])
-  docs[slug] = { slug, ...data, body } as WorkDoc
+  docs[key] = { slug, ...data, body } as WorkDoc
 }
 
-export function getWorkDoc(slug?: string): WorkDoc | null {
-  return slug ? docs[slug] || null : null
+export function getWorkDoc(slug: string | undefined, lang: Lang): WorkDoc | null {
+  return slug ? docs[`${lang}/${slug}`] || docs[slug] || null : null
 }

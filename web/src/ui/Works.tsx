@@ -5,6 +5,7 @@ import remarkGfm from 'remark-gfm'
 import rehypeRaw from 'rehype-raw'
 import { WORKS, SECTION_COVERS, type WorkListItem, type WorkSection, type WorksLang } from '../data/works'
 import { getWorkDoc } from '../data/workDocs'
+import type { Lang } from '../data/lang'
 
 const EASE = [0.22, 1, 0.36, 1]
 
@@ -116,14 +117,16 @@ function SectionWorks({
 function WorkDetail({
   item,
   data,
+  lang,
   onClose,
 }: {
+  lang: Lang
   item: WorkListItem
   data: WorksLang
   onClose: () => void
 }) {
   const [bannerError, setBannerError] = useState(false)
-  const doc = getWorkDoc(item.slug)
+  const doc = getWorkDoc(item.slug, lang)
   const title = (doc && doc.title) || item.name
   const banner = doc && doc.banner
   // 有 md 详情时展示完整信息；无 md 时详情页只保留标题 + 统一占位文案
@@ -213,7 +216,7 @@ function WorkDetail({
   )
 }
 
-export default function Works({ lang, innerRef }: { lang: 'en'; innerRef: Ref<HTMLElement> }) {
+export default function Works({ lang, innerRef }: { lang: Lang; innerRef: Ref<HTMLElement> }) {
   const data = WORKS[lang]
   const sections = data.sections
   const count = sections.length
@@ -293,6 +296,7 @@ export default function Works({ lang, innerRef }: { lang: 'en'; innerRef: Ref<HT
             key={active.slug || active.name}
             item={active}
             data={data}
+            lang={lang}
             onClose={() => setActive(null)}
           />
         )}
