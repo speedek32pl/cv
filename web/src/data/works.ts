@@ -67,8 +67,15 @@ export const WORKS: Record<Lang, WorksLang> = {
     countLabel: (n) => `${n} works`,
     sections: [
       {
-        id: 'portfolio',
+        id: 'alps',
         no: '01',
+        title: 'Crossing the Alps',
+        tagline: 'Proud of this one',
+        items: [{ name: 'Alpenüberquerung', meta: 'School project · Year 11', slug: 'alps' }],
+      },
+      {
+        id: 'portfolio',
+        no: '02',
         title: '3D Portfolio',
         tagline: 'The site you are on',
         items: [
@@ -76,13 +83,6 @@ export const WORKS: Record<Lang, WorksLang> = {
           { name: '3D character', meta: 'Blender', slug: 'character' },
           { name: 'Holographic sticker pack', meta: 'Design', slug: 'stickers' },
         ],
-      },
-      {
-        id: 'alps',
-        no: '02',
-        title: 'Crossing the Alps',
-        tagline: 'Proud of this one',
-        items: [{ name: 'Alpenüberquerung', meta: 'School project · Year 11', slug: 'alps' }],
       },
     ],
   },
@@ -99,8 +99,15 @@ export const WORKS: Record<Lang, WorksLang> = {
     countLabel: (n) => `${n} Projekte`,
     sections: [
       {
-        id: 'portfolio',
+        id: 'alps',
         no: '01',
+        title: 'Alpenüberquerung',
+        tagline: 'Darauf bin ich stolz',
+        items: [{ name: 'Mit dem Mountainbike über die Alpen', meta: 'Schulprojekt · 11. Klasse', slug: 'alps' }],
+      },
+      {
+        id: 'portfolio',
+        no: '02',
         title: '3D-Portfolio',
         tagline: 'Die Seite, auf der du gerade bist',
         items: [
@@ -108,13 +115,6 @@ export const WORKS: Record<Lang, WorksLang> = {
           { name: '3D-Figur', meta: 'Blender', slug: 'character' },
           { name: 'Holografische Sticker', meta: 'Design', slug: 'stickers' },
         ],
-      },
-      {
-        id: 'alps',
-        no: '02',
-        title: 'Alpenüberquerung',
-        tagline: 'Darauf bin ich stolz',
-        items: [{ name: 'Mit dem Mountainbike über die Alpen', meta: 'Schulprojekt · 11. Klasse', slug: 'alps' }],
       },
     ],
   },
@@ -131,8 +131,15 @@ export const WORKS: Record<Lang, WorksLang> = {
     countLabel: (n) => `Projekty: ${n}`,
     sections: [
       {
-        id: 'portfolio',
+        id: 'alps',
         no: '01',
+        title: 'Przez Alpy',
+        tagline: 'Mój powód do dumy',
+        items: [{ name: 'Rowerem górskim przez Alpy', meta: 'Projekt szkolny · 11. klasa', slug: 'alps' }],
+      },
+      {
+        id: 'portfolio',
+        no: '02',
         title: 'Portfolio 3D',
         tagline: 'Strona, na której jesteś',
         items: [
@@ -140,13 +147,6 @@ export const WORKS: Record<Lang, WorksLang> = {
           { name: 'Postać 3D', meta: 'Blender', slug: 'character' },
           { name: 'Holograficzne naklejki', meta: 'Design', slug: 'stickers' },
         ],
-      },
-      {
-        id: 'alps',
-        no: '02',
-        title: 'Przez Alpy',
-        tagline: 'Mój powód do dumy',
-        items: [{ name: 'Rowerem górskim przez Alpy', meta: 'Projekt szkolny · 11. klasa', slug: 'alps' }],
       },
     ],
   },
