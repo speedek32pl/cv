@@ -1,3 +1,15 @@
+# About this fork
+
+This is Adam Jasnowski's version of Sen Zheng's project. The name, 3D character
+(`web/public/models/me.glb`), stickers, résumé text, work descriptions and images
+in it are Adam Jasnowski's and are not covered by the MIT License.
+`web/public/textures/env.hdr` is "Belfast Sunset (Pure Sky)" from Poly Haven (CC0).
+
+Sen Zheng's original notice follows. It describes the original project, whose
+personal content has been replaced here.
+
+---
+
 # NOTICE — What is and isn't covered by the MIT License
 
 This repository is open-sourced so others can learn from and reuse the **code**

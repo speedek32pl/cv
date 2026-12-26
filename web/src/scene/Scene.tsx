@@ -16,59 +16,10 @@ const WORKS_ENTRANCE = 50 // 作品区"入场"（画廊屏幕从底部滑入覆�
 const FPS = 24 // 所有 clip @24fps 共享时间轴；相机动画总帧数运行时从 CameraAction clip 读（见 totalFrames）
 const NODE_LINE = 0.3 // 节点"终点"参考线：条目顶部到达视口该高度(从上 30%)时锁定为该节点
 
-// 上下渐变背景球（包裹相机），两端颜色可调
-function GradientBackground() {
-  // glb 相机视角很窄(~23°)，只看到渐变中间一条；陡度把可见窄带拉伸出完整过渡
-  const top = '#6f906f'
-  const bottom = '#dbd3b5'
-  const steep = 1.4
-
-  const uniforms = useMemo(
-    () => ({
-      uTop: { value: new THREE.Color() },
-      uBottom: { value: new THREE.Color() },
-      uSteep: { value: 1 },
-    }),
-    []
-  )
-  uniforms.uTop.value.set(top)
-  uniforms.uBottom.value.set(bottom)
-  uniforms.uSteep.value = steep
-
-  return (
-    <mesh scale={100}>
-      <sphereGeometry args={[1, 32, 32]} />
-      <shaderMaterial
-        side={THREE.BackSide}
-        depthWrite={false}
-        uniforms={uniforms}
-        vertexShader={/* glsl */ `
-          varying vec3 vDir;
-          void main() {
-            vDir = normalize(position);
-            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-          }
-        `}
-        fragmentShader={/* glsl */ `
-          uniform vec3 uTop;
-          uniform vec3 uBottom;
-          uniform float uSteep;
-          varying vec3 vDir;
-          void main() {
-            // 以地平线(y=0)为中心按陡度拉伸，narrow-fov 下也能看到完整过渡
-            float t = clamp(vDir.y * uSteep * 0.5 + 0.5, 0.0, 1.0);
-            gl_FragColor = vec4(mix(uBottom, uTop, t), 1.0);
-          }
-        `}
-      />
-    </mesh>
-  )
-}
-
 // 所有光源（HDRI 环境 + 半球 + 主/补方向光）
 function Lights() {
   const c = {
-    envIntensity: 0.85,
+    envIntensity: 0.45,
     hemiIntensity: 1.15,
     hemiSky: '#ffffff',
     hemiGround: '#404040',
@@ -82,13 +33,14 @@ function Lights() {
 
   return (
     <>
+      {/* env.hdr: "Belfast Sunset (Pure Sky)" 2k, Poly Haven, CC0. https://polyhaven.com/a/belfast_sunset_puresky */}
       <Env
         intensity={c.envIntensity}
         rotationX={0}
-        rotationY={0}
+        rotationY={224}
         rotationZ={0}
-        asBackground={false}
-        bgIntensity={0.4}
+        asBackground
+        bgIntensity={0.3}
         bgBlur={0}
       />
       <hemisphereLight args={[c.hemiSky, c.hemiGround, c.hemiIntensity]} />
@@ -135,13 +87,13 @@ function Man2({
 
   const eye = {
     enabled: true,
-    gain: 3,
+    gain: 1.3,
     maxYaw: 15,
     maxPitch: 8,
     invertX: false,
     invertY: false,
     smooth: 0.44,
-    crossEye: 45,
+    crossEye: 5,
     crossRadius: 0.25,
   }
 
@@ -158,7 +110,8 @@ function Man2({
     let focusNode: any = null
     clone.traverse((o: any) => {
       if (o.isMesh) {
-        o.castShadow = true
+        // Stickers are see-through squares: let them cast and the whole square shows as a shadow
+        o.castShadow = !/^sticker/i.test(o.name)
         o.receiveShadow = true
       }
       if (o.isCamera) glbCam = o
@@ -580,8 +533,6 @@ export default function Scene() {
   const dofRangeRef = useRef(0.15)
   return (
     <>
-      <GradientBackground />
-
       <Suspense fallback={null}>
         <Lights />
         <Man2 focusRef={focusRef} frameRef={frameRef} dofBokehRef={dofBokehRef} dofRangeRef={dofRangeRef} />

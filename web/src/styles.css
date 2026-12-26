@@ -225,17 +225,20 @@ canvas {
 /* 角标元数据小字 */
 .hero-meta {
   position: absolute;
-  font-size: clamp(9px, 0.9vw, 11px);
+  font-size: clamp(10px, 0.95vw, 13px);
   letter-spacing: 0.26em;
   text-transform: uppercase;
   line-height: 1.6;
-  color: rgba(244, 241, 234, 0.46);
+  color: rgba(244, 241, 234, 0.85);
+  text-shadow: 0 1px 6px rgba(20, 16, 30, 0.55);
 }
 .hero-meta .hm-name {
   display: block;
   text-transform: none;
   letter-spacing: 0.12em;
-  color: rgba(244, 241, 234, 0.7);
+  font-size: 1.35em;
+  font-weight: 600;
+  color: #fff;
 }
 .hm-tl {
   top: calc(var(--m) + 16px);
@@ -544,24 +547,6 @@ canvas {
   border-color: rgba(244, 241, 234, 0.4);
   background: rgba(244, 241, 234, 0.06);
   transform: translateY(-2px);
-}
-
-/* ZOOOP 动态 logo */
-.zooop-logo-link {
-  pointer-events: auto;
-  display: inline-flex;
-  color: var(--ink);
-  transition: color 0.2s ease;
-}
-
-.zooop-logo-link:hover {
-  color: #ffd9b3;
-}
-
-.zooop-logo {
-  display: block;
-  height: 20.8px;
-  width: auto;
 }
 
 /* 中文履历：行距放宽一点更耐读 */
@@ -1529,5 +1514,35 @@ canvas {
   }
   .wk-line-tag {
     font-size: 11.5px;
+  }
+}
+
+/* Credit for the original code */
+.site-credit {
+  position: relative;
+  padding: 18px 20px;
+  text-align: center;
+  font-size: 12px;
+  background: rgba(8, 11, 18, 0.7);
+}
+.site-credit a {
+  pointer-events: auto;
+  color: rgba(244, 241, 234, 0.75);
+}
+
+/* Keep the opening text readable where it crosses the light neck */
+.about-title,
+.about-body {
+  text-shadow: 0 1px 3px rgba(8, 11, 18, 0.75), 0 0 18px rgba(8, 11, 18, 0.65);
+}
+@media (max-width: 640px) {
+  .about-intro {
+    padding: 14px 12px 16px;
+    border-radius: 14px;
+    background: rgba(8, 11, 18, 0.5);
+  }
+  .about-body {
+    font-size: 15px;
+    line-height: 1.4;
   }
 }
